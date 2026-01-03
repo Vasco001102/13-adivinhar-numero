@@ -1,0 +1,328 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #1a1a2e;
+    color: white;
+    padding: 20px;
+    transition: background 0.5s;
+}
+
+body.acerto {
+    background: #2d6a4f;
+}
+
+body.erro {
+    background: #6a040f;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #ffd166;
+    margin-bottom: 30px;
+    font-size: 32px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.game-area {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.left-panel, .right-panel {
+    flex: 1;
+    min-width: 300px;
+}
+
+.player-info {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    background: #162447;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+}
+
+.info-box h3 {
+    color: #64dfdf;
+    margin-bottom: 15px;
+}
+
+#nomeJogador {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #4361ee;
+    border-radius: 5px;
+    background: #0f3460;
+    color: white;
+}
+
+.saldo-display {
+    font-size: 28px;
+    font-weight: bold;
+    color: #4cc9f0;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.carregar-saldo {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.carregar-saldo button {
+    flex: 1;
+    padding: 8px;
+    background: #4361ee;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.carregar-saldo button:hover {
+    background: #3a56d4;
+}
+
+.sorteio-area, .aposta-area {
+    background: #162447;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.numero-sorteado {
+    font-size: 60px;
+    font-weight: bold;
+    color: #f72585;
+    text-align: center;
+    margin: 20px 0;
+    background: #0f3460;
+    border-radius: 10px;
+    padding: 20px;
+    border: 3px dashed #4361ee;
+}
+
+button {
+    padding: 12px 20px;
+    background: #4361ee;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+button:hover:not(:disabled) {
+    background: #3a56d4;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+.aposta-valor, .numero-aposta {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #64dfdf;
+    font-weight: bold;
+}
+
+.notas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.notas button {
+    flex: 1;
+    padding: 10px;
+    background: #7209b7;
+    margin-top: 0;
+}
+
+.notas button:hover {
+    background: #5a08a3;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border: 2px solid #4361ee;
+    border-radius: 5px;
+    background: #0f3460;
+    color: white;
+    text-align: center;
+}
+
+.opcoes-jogo {
+    margin: 20px 0;
+    padding: 15px;
+    background: #0f3460;
+    border-radius: 5px;
+}
+
+.opcoes-jogo label {
+    color: white;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pista-box {
+    background: #7209b7;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.history-log {
+    background: #162447;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #4361ee;
+    padding: 12px;
+    text-align: left;
+    color: white;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #0f3460;
+}
+
+tr:nth-child(even) {
+    background: #0f3460;
+}
+
+.stats {
+    background: #162447;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.stats-table td {
+    border: none;
+    padding: 8px 0;
+}
+
+.stats-table td:first-child {
+    color: #64dfdf;
+}
+
+.cheque-area {
+    background: #162447;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.cheque {
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 10px;
+    border: 3px solid #f72585;
+    font-family: 'Courier New', monospace;
+}
+
+.cheque-header {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 2px solid black;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: #f72585;
+}
+
+.cheque-body p {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.game-over {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #162447;
+    padding: 40px;
+    border-radius: 20px;
+    border: 5px solid #f72585;
+    text-align: center;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+
+.game-over h2 {
+    color: #4cc9f0;
+    margin-bottom: 20px;
+}
+
+.game-over p {
+    font-size: 20px;
+    margin: 15px 0;
+    color: #64dfdf;
+}
+
+@media (max-width: 768px) {
+    .game-area {
+        flex-direction: column;
+    }
+    
+    .player-info {
+        flex-direction: column;
+    }
+    
+    .notas {
+        flex-wrap: wrap;
+    }
+}

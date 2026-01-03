@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Adivinhar sorteio</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Adivinha o número</h1>
+
+<div class="game-area">
+    
+    <div class="left-panel">
+        
+        <div class="player-info">
+            <div class="info-box">
+                <h3>Jogador</h3>
+                <input type="text" id="nomeJogador" placeholder="Teu nome" value="Jogador">
+            </div>
+            
+            <div class="info-box">
+                <h3>Saldo</h3>
+                <div class="saldo-display" id="saldo">100.00€</div>
+                
+                <div class="carregar-saldo">
+                    <button onclick="carregarSaldo(10)">+10€</button>
+                    <button onclick="carregarSaldo(20)">+20€</button>
+                    <button onclick="carregarSaldo(50)">+50€</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sorteio-area">
+            <h3>Número Sorteado</h3>
+            <div class="numero-sorteado" id="numeroSorteado">?</div>
+            <button onclick="sortearNumero()" id="btnSortear">Sortear Número (1-10)</button>
+        </div>
+        
+        <div class="aposta-area">
+            <h3>Fazer Aposta</h3>
+            
+            <div class="aposta-valor">
+                <label>Valor Aposta:</label>
+                <div class="notas">
+                    <button onclick="usarNota(1)">1€</button>
+                    <button onclick="usarNota(5)">5€</button>
+                    <button onclick="usarNota(10)">10€</button>
+                    <button onclick="usarNota(20)">20€</button>
+                </div>
+                <input type="number" id="valorAposta" min="1" max="100" value="5" step="0.5">
+            </div>
+            
+            <div class="opcoes-jogo">
+                <label>
+                    <input type="checkbox" id="comDicas" checked> Jogar com Dicas (-10% prémio)
+                </label>
+            </div>
+            
+            <div class="numero-aposta">
+                <label>Palpite (1-10):</label>
+                <input type="number" id="palpite" min="1" max="10" value="5">
+            </div>
+            
+            <button onclick="fazerAposta()" id="btnApostar">Apostar</button>
+            
+            <div class="pista-box" id="pistaBox">
+                Dica: Escolhe um número entre 1 e 10
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="right-panel">
+        
+        <div class="history-log">
+            <h3>Histórico de Apostas</h3>
+            <table id="tabelaHistorico">
+                <thead>
+                    <tr>
+                        <th>Tentativa</th>
+                        <th>Palpite</th>
+                        <th>Resultado</th>
+                        <th>Aposta</th>
+                        <th>Saldo</th>
+                    </tr>
+                </thead>
+                <tbody id="historicoBody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="stats">
+            <h3>Estatísticas</h3>
+            <table class="stats-table">
+                <tr>
+                    <td>Tentativas:</td>
+                    <td id="tentativas">0</td>
+                </tr>
+                <tr>
+                    <td>Acertos:</td>
+                    <td id="acertos">0</td>
+                </tr>
+                <tr>
+                    <td>Erros:</td>
+                    <td id="erros">0</td>
+                </tr>
+                <tr>
+                    <td>Saldo Inicial:</td>
+                    <td>100.00€</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="cheque-area" id="chequeArea">
+            <h3>Cheque de Prémio</h3>
+            <div class="cheque" id="cheque">
+                <div class="cheque-header">CHEQUE</div>
+                <div class="cheque-body">
+                    <p>Pague a: <span id="chequeNome">---</span></p>
+                    <p>Quantia: <span id="chequeValor">0.00€</span></p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+</div>
+
+<div class="game-over" id="gameOverBox">
+    <h2>🎉 ACERTASTE! 🎉</h2>
+    <p>Número sorteado: <span id="numeroRevelado">0</span></p>
+    <p>Ganhaste: <span id="premioFinal">0</span>€</p>
+    <button onclick="novoJogo()">Jogar Novamente</button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
